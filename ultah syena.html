@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Syena 🌹</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #ffe6f2, #ffb3c6);
+    font-family: "Poppins", sans-serif;
+    color: #b30059;
+  }
+
+  .container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: all 1.2s ease;
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+    font-weight: 600;
+    padding: 0 2rem;
+  }
+
+  .show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* === FLOWER === */
+  .rose {
+    position: relative;
+    width: 25vmin;
+    height: 25vmin;
+    margin: 0 auto;
+    transform: scale(0);
+    animation: popIn 2s ease forwards;
+    animation-delay: 0.5s;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    100% { transform: scale(1) rotate(360deg); opacity: 1; }
+  }
+
+  .petal {
+    position: absolute;
+    width: 10vmin;
+    height: 12vmin;
+    background: linear-gradient(180deg, #ff4d79, #ff80b3);
+    border-radius: 50% 50% 0 0;
+    top: 6vmin;
+    left: 7vmin;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 0.7s ease forwards;
+  }
+
+  @keyframes bloom {
+    0% { transform: scale(0.1) rotate(var(--angle)); opacity: 0; }
+    100% { transform: scale(1) rotate(var(--angle)); opacity: 1; }
+  }
+
+  .center {
+    position: absolute;
+    width: 4vmin;
+    height: 4vmin;
+    background: radial-gradient(circle, #ffd633, #ffcc00);
+    border-radius: 50%;
+    top: 9vmin;
+    left: 9vmin;
+    animation: centerPop 1s ease forwards 3.5s;
+    opacity: 0;
+  }
+
+  @keyframes centerPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* === SPARKLES === */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+    50% { transform: translateY(-200px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-400px) scale(0.3); opacity: 0; }
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards 4s;
+  }
+
+  @keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .petal-fall {
+    position: absolute;
+    width: 12px;
+    height: 14px;
+    background: radial-gradient(circle, #ff4d79, #ff99b9);
+    border-radius: 50% 50% 50% 0;
+    animation: fall linear infinite;
+  }
+
+</style>
+</head>
+<body>
+  <div class="container" id="slides">
+    <div class="slide show">💖 Happy 21st Birthday, Syena! 💖</div>
+    <div class="slide">Semoga panjang umur 🌷</div>
+    <div class="slide">Diberi kesehatan dan kebahagiaan selalu 🌸</div>
+    <div class="slide">Setiap langkahmu penuh cinta dan berkah ✨</div>
+    <div class="slide">Bergema sampai selamanya... 🎶</div>
+    <div class="slide" id="final">
+      <div class="rose">
+        <div class="petal" style="--angle: 0deg; animation-delay: 0.3s;"></div>
+        <div class="petal" style="--angle: 60deg; animation-delay: 0.6s;"></div>
+        <div class="petal" style="--angle: 120deg; animation-delay: 0.9s;"></div>
+        <div class="petal" style="--angle: 180deg; animation-delay: 1.2s;"></div>
+        <div class="petal" style="--angle: 240deg; animation-delay: 1.5s;"></div>
+        <div class="petal" style="--angle: 300deg; animation-delay: 1.8s;"></div>
+        <div class="center"></div>
+      </div>
+      <h1>Selamat Ulang Tahun Syena 🌹</h1>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    function nextSlide() {
+      slides.forEach(slide => slide.classList.remove("show"));
+      slides[index].classList.add("show");
+      index++;
+      if (index < slides.length) {
+        setTimeout(nextSlide, 2500);
+      } else {
+        createSparkles();
+        dropPetals();
+      }
+    }
+
+    nextSlide();
+
+    function createSparkles() {
+      for (let i = 0; i < 30; i++) {
+        const sp = document.createElement("div");
+        sp.classList.add("sparkle");
+        sp.style.left = `${Math.random() * 100}%`;
+        sp.style.top = `${300 + Math.random() * 100}px`;
+        sp.style.animationDelay = `${Math.random() * 3}s`;
+        document.body.appendChild(sp);
+      }
+    }
+
+    function dropPetals() {
+      for (let i = 0; i < 15; i++) {
+        const p = document.createElement("div");
+        p.classList.add("petal-fall");
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.animationDuration = `${5 + Math.random() * 5}s`;
+        p.style.animationDelay = `${Math.random() * 3}s`;
+        document.body.appendChild(p);
+      }
+    }
+  </script>
+</body>
+</html>
